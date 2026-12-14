@@ -66,7 +66,7 @@
             box-shadow: 0 20px 45px -15px rgba(4, 29, 46, 0.45);
         }
         .glass-header {
-            background: rgba(4, 29, 46, 0.72);
+            background: rgba(4, 29, 46, 0.78);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.16);
@@ -79,7 +79,6 @@
             padding-bottom: 0.85rem;
             font-size: 1rem;
         }
-        /* Custom scrollbar */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
         ::-webkit-scrollbar-track { background: rgba(255,255,255,0.08); }
         ::-webkit-scrollbar-thumb { background: rgba(2,132,199,0.5); border-radius: 99px; }
@@ -91,10 +90,8 @@
     <!-- LATAR BELAKANG SUASANA KOTA MAKASSAR (SVG) -->
     <!-- ========================================== -->
     <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
-        <!-- Cahaya Senja Pantai Losari -->
         <div class="absolute top-12 right-16 w-[30rem] h-[30rem] rounded-full bg-amber-500/20 blur-3xl"></div>
         <div class="absolute top-32 left-10 w-[26rem] h-[26rem] rounded-full bg-sky-400/20 blur-3xl"></div>
-        <!-- Siluet Masjid 99 Kubah, Anjungan Losari & Kapal Phinisi -->
         <svg viewBox="0 0 1440 420" preserveAspectRatio="none" class="absolute bottom-0 left-0 w-full h-72 sm:h-96 opacity-35">
             <defs>
                 <linearGradient id="seaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -107,7 +104,7 @@
                     <stop offset="100%" stop-color="#ea580c" stop-opacity="0.7"/>
                 </linearGradient>
             </defs>
-            <!-- Siluet Masjid 99 Kubah (Kiri) -->
+            <!-- Siluet Masjid 99 Kubah -->
             <g transform="translate(80, 120)">
                 <rect x="20" y="130" width="260" height="60" rx="6" fill="#0f172a"/>
                 <circle cx="150" cy="115" r="46" fill="url(#domeGrad)"/>
@@ -118,7 +115,7 @@
                 <rect x="8" y="65" width="12" height="125" fill="#1e293b"/>
                 <rect x="280" y="65" width="12" height="125" fill="#1e293b"/>
             </g>
-            <!-- Siluet Kapal Phinisi Makassar (Kanan) -->
+            <!-- Siluet Kapal Phinisi -->
             <g transform="translate(1040, 85)">
                 <path d="M30,195 Q130,220 245,190 L225,218 Q130,235 45,215 Z" fill="#0f172a"/>
                 <line x1="100" y1="50" x2="100" y2="200" stroke="#fbbf24" stroke-width="3"/>
@@ -127,7 +124,6 @@
                 <path d="M103,60 L158,185 L103,185 Z" fill="#fef3c7" fill-opacity="0.5"/>
                 <path d="M168,75 L220,185 L168,185 Z" fill="#f8fafc" fill-opacity="0.45"/>
             </g>
-            <!-- Gelombang Laut Selat Makassar -->
             <path d="M0,305 Q360,280 720,305 T1440,305 L1440,420 L0,420 Z" fill="url(#seaGrad)"/>
         </svg>
     </div>
@@ -156,110 +152,112 @@
                             </span>
                         </div>
                         <p class="text-xs sm:text-sm text-sky-100/90 mt-0.5">
-                            Layanan Pengaduan & Pantauan Publik Terpadu • Seluruh 15 Kecamatan & 153 Kelurahan Kota Makassar
+                            Layanan Pengaduan &amp; Pantauan Publik Terpadu • Seluruh 15 Kecamatan &amp; 153 Kelurahan Kota Makassar
                         </p>
                     </div>
                 </div>
 
-                <!-- Cloud Sync Room & Persona Selector -->
-                <div class="flex flex-wrap items-center gap-2.5">
-                    <div class="flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-3 py-2">
-                        <i data-lucide="cloud" class="w-4 h-4 text-sky-300 shrink-0"></i>
-                        <div class="text-xs">
-                            <span class="text-sky-200 block text-[10px] uppercase font-bold">Ruang Sync Wilayah</span>
-                            <input id="sync-room-input" type="text" value="makassar-kota-2026" onchange="onSyncRoomChange()" class="bg-transparent font-mono font-bold text-losari-400 focus:outline-none w-36 text-xs">
-                        </div>
-                        <button onclick="copySyncRoom()" title="Salin Kode Ruang Sync" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 transition">
-                            <i data-lucide="copy" class="w-3.5 h-3.5 text-white"></i>
+                <!-- Controls: Sync Room, Archetype & User Role -->
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                    <!-- Ruang Sync Wilayah -->
+                    <div class="flex items-center gap-1.5 bg-white/10 px-2.5 py-1.5 rounded-xl border border-white/15">
+                        <i data-lucide="cloud" class="w-3.5 h-3.5 text-sky-300"></i>
+                        <input type="text" id="sync-room-input" value="makassar-kota-2026" onchange="onSyncRoomChange()" class="bg-transparent text-losari-400 font-mono font-bold w-36 focus:outline-none text-xs" title="Kode Ruang Sync Wilayah">
+                        <button onclick="copySyncRoom()" title="Salin Kode Ruang Sync" class="p-1 hover:bg-white/15 rounded-lg text-white">
+                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
 
-                    <!-- Pemilih Archetype Warga Makassar -->
-                    <div class="flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-3 py-2">
-                        <i data-lucide="user-check" class="w-4 h-4 text-losari-400 shrink-0"></i>
-                        <div class="text-xs">
-                            <span class="text-sky-200 block text-[10px] uppercase font-bold">Profil Warga (7 Archetypes)</span>
-                            <select id="archetype-select" onchange="applyArchetype()" class="bg-transparent font-bold text-white focus:outline-none text-xs cursor-pointer">
-                                <option value="general" class="text-slate-900">Semua Warga Kota Makassar</option>
-                                <option value="learner" class="text-slate-900">The Adaptive Learner (Pelajar/Mahasiswa)</option>
-                                <option value="educator" class="text-slate-900">The Efficient Educator (Guru/Tendik)</option>
-                                <option value="worker" class="text-slate-900">The Task-oriented Worker (Karyawan)</option>
-                                <option value="achiever" class="text-slate-900">The Flexible Achiever (Freelancer)</option>
-                                <option value="homemaker" class="text-slate-900">The Hands-on Homemaker (Ibu Rumah Tangga)</option>
-                                <option value="entrepreneur" class="text-slate-900">The Resilient Entrepreneur (Wiraswasta/UMKM)</option>
-                                <option value="elder" class="text-slate-900">The Determined Elder (Mode Lansia & Suara)</option>
-                            </select>
-                        </div>
+                    <!-- Profil Warga (7 Archetypes) -->
+                    <select id="archetype-select" onchange="applyArchetype()" class="bg-pinisi-900/90 text-white px-2.5 py-1.5 rounded-xl border border-white/15 font-semibold text-xs focus:outline-none">
+                        <option value="all">Profil: Semua Warga</option>
+                        <option value="student">Pelajar / Mahasiswa</option>
+                        <option value="educator">Pendidik / Akademisi</option>
+                        <option value="worker">Pekerja &amp; ASN</option>
+                        <option value="freelancer">Pekerja Lepas</option>
+                        <option value="parent">Ibu Rumah Tangga</option>
+                        <option value="umkm">Pelaku UMKM</option>
+                        <option value="elder">Mode Ramah Lansia (Suara)</option>
+                    </select>
+
+                    <!-- Toggle Peran Warga vs Operator SKPD -->
+                    <div class="flex items-center bg-white/10 p-1 rounded-xl border border-white/15">
+                        <button onclick="setUserRole('citizen')" id="role-btn-citizen" class="px-3 py-1 rounded-lg bg-losari-400 text-pinisi-950 font-extrabold transition">
+                            Mode Warga
+                        </button>
+                        <button onclick="setUserRole('operator')" id="role-btn-operator" class="px-3 py-1 rounded-lg text-white hover:bg-white/10 font-bold transition">
+                            Operator SKPD
+                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- PANEL PIMPINAN PEMERINTAH KOTA MAKASSAR (PERIODE 2025-2030) -->
-            <div class="rounded-2xl bg-gradient-to-r from-sky-900/80 via-pinisi-900/90 to-indigo-950/80 border border-losari-400/35 p-3.5 sm:p-4 flex flex-col md:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-3.5">
-                    <!-- Avatar / Foto Wali Kota & Wakil Wali Kota -->
-                    <div class="flex -space-x-3 shrink-0">
-                        <div class="relative group">
-                            <img id="img-walikota" src="https://placehold.co/96x96/0c4a6e/fbbf24?text=APPI" alt="Wali Kota Makassar Munafri Arifuddin" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-losari-400 shadow-md">
-                            <label title="Unggah Foto Wali Kota" class="absolute inset-0 bg-black/50 rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center cursor-pointer transition">
-                                <i data-lucide="camera" class="w-4 h-4 text-white"></i>
-                                <input type="file" accept="image/*" class="hidden" onchange="uploadLeaderPhoto(event, 'img-walikota')">
-                            </label>
-                        </div>
-                        <div class="relative group">
-                            <img id="img-wakil" src="https://placehold.co/96x96/075985/fde68a?text=ALIYAH" alt="Wakil Wali Kota Aliyah Mustika Ilham" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-losari-400 shadow-md">
-                            <label title="Unggah Foto Wakil Wali Kota" class="absolute inset-0 bg-black/50 rounded-full opacity-0 group-hover:opacity-100 flex items-center justify-center cursor-pointer transition">
-                                <i data-lucide="camera" class="w-4 h-4 text-white"></i>
-                                <input type="file" accept="image/*" class="hidden" onchange="uploadLeaderPhoto(event, 'img-wakil')">
-                            </label>
-                        </div>
+            <!-- BANNER PIMPINAN PEMERINTAH KOTA MAKASSAR 2025-2030 -->
+            <div class="p-3 sm:p-3.5 rounded-2xl bg-gradient-to-r from-indigo-950/90 via-pinisi-900/90 to-pinisi-950/90 border border-losari-400/35 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <!-- Potret Wali Kota & Wakil Wali Kota (Klik untuk Unggah Foto Permanen) -->
+                    <div class="flex -space-x-2 shrink-0">
+                        <label class="relative group cursor-pointer" title="Klik untuk mengganti foto Wali Kota (Tersimpan Permanen)">
+                            <img id="img-walikota" src="https://placehold.co/120x120/0369a1/fbbf24?text=APPI" alt="Wali Kota Makassar" class="w-11 h-11 rounded-full object-cover border-2 border-losari-400 shadow-md">
+                            <span class="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                                <i data-lucide="camera" class="w-3.5 h-3.5 text-white"></i>
+                            </span>
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadLeaderPhoto(event, 'img-walikota')">
+                        </label>
+                        <label class="relative group cursor-pointer" title="Klik untuk mengganti foto Wakil Wali Kota (Tersimpan Permanen)">
+                            <img id="img-wakil" src="https://placehold.co/120x120/0c4a6e/fbbf24?text=ALIYAH" alt="Wakil Wali Kota Makassar" class="w-11 h-11 rounded-full object-cover border-2 border-losari-400 shadow-md">
+                            <span class="absolute inset-0 rounded-full bg-black/50 opacity-0 group-hover:opacity-100 flex items-center justify-center transition">
+                                <i data-lucide="camera" class="w-3.5 h-3.5 text-white"></i>
+                            </span>
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadLeaderPhoto(event, 'img-wakil')">
+                        </label>
                     </div>
                     <div>
-                        <span class="inline-block px-2.5 py-0.5 rounded-md bg-losari-400 text-pinisi-950 text-[10px] font-extrabold uppercase tracking-wider mb-1">
+                        <span class="inline-block px-2 py-0.5 rounded bg-losari-400 text-pinisi-950 text-[10px] font-extrabold uppercase tracking-wider">
                             Pemerintah Kota Makassar • Periode 2025–2030
                         </span>
-                        <h2 class="font-display text-sm sm:text-base font-extrabold text-white leading-tight">
+                        <h2 class="font-display text-xs sm:text-sm font-extrabold text-white mt-0.5">
                             Wali Kota Munafri Arifuddin, S.H. &amp; Wakil Wali Kota Hj. Aliyah Mustika Ilham, S.E., M.A.P.
                         </h2>
-                        <p class="text-[11px] sm:text-xs text-sky-200 mt-0.5">
-                            Visi <strong>Makassar MULIA</strong> (Unggul, Inklusif, Aman, dan Berkelanjutan) — Sinergi Diskominfo Kota Makassar
+                        <p class="text-[11px] text-sky-200">
+                            Visi Makassar MULIA (Unggul, Inklusif, Aman, dan Berkelanjutan) — Sinergi Diskominfo Kota Makassar
                         </p>
                     </div>
                 </div>
-                <div class="flex items-center gap-2 text-xs bg-white/10 px-3.5 py-2 rounded-xl border border-white/15 shrink-0">
+                <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl border border-white/15 text-xs shrink-0">
                     <i data-lucide="database" class="w-4 h-4 text-emerald-400"></i>
-                    <span>Penyimpanan Cloud: <strong class="text-losari-400">Unlimited (∞)</strong></span>
+                    <span>Cloud: <strong class="text-losari-400">Unlimited (∞)</strong></span>
                 </div>
             </div>
 
-            <!-- NAVIGATION TABS -->
-            <nav class="flex items-center gap-2 overflow-x-auto pb-1">
-                <button onclick="switchTab('chat')" id="tab-btn-chat" class="tab-nav-btn elder-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-losari-400 text-pinisi-950 shadow-md">
+            <!-- NAVIGATION TABS (RESPONSIVE WRAP TANPA TERPOTONG) -->
+            <nav class="flex flex-wrap items-center gap-2 pt-0.5">
+                <button onclick="switchTab('chat')" id="tab-btn-chat" class="tab-nav-btn elder-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-losari-400 text-pinisi-950 shadow-md">
                     <i data-lucide="message-square-plus" class="w-4 h-4"></i>
-                    <span>Lapor Warga Real-Time</span>
+                    <span>Lapor Warga</span>
                 </button>
-                <button onclick="switchTab('tracking')" id="tab-btn-tracking" class="tab-nav-btn elder-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
+                <button onclick="switchTab('tracking')" id="tab-btn-tracking" class="tab-nav-btn elder-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-white hover:bg-white/20">
                     <i data-lucide="radar" class="w-4 h-4"></i>
-                    <span>Lacak Tiket &amp; 15 Kecamatan</span>
-                    <span id="nav-ticket-badge" class="px-2 py-0.5 text-xs rounded-full bg-losari-400 text-pinisi-950 font-extrabold">4</span>
+                    <span>15 Kecamatan &amp; Tiket</span>
+                    <span id="nav-ticket-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-losari-400 text-pinisi-950 font-extrabold">4</span>
                 </button>
-                <button onclick="switchTab('archive')" id="tab-btn-archive" class="tab-nav-btn elder-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
+                <button onclick="switchTab('archive')" id="tab-btn-archive" class="tab-nav-btn elder-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-white hover:bg-white/20">
                     <i data-lucide="archive" class="w-4 h-4"></i>
-                    <span>Brankas Arsip Permanen</span>
-                    <span id="nav-archive-badge" class="px-2 py-0.5 text-xs rounded-full bg-amber-400 text-pinisi-950 font-extrabold">4</span>
+                    <span>Brankas Arsip</span>
+                    <span id="nav-archive-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-amber-400 text-pinisi-950 font-extrabold">4</span>
                 </button>
-                <button onclick="switchTab('cloud')" id="tab-btn-cloud" class="tab-nav-btn elder-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
+                <button onclick="switchTab('cloud')" id="tab-btn-cloud" class="tab-nav-btn elder-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-white hover:bg-white/20">
                     <i data-lucide="images" class="w-4 h-4"></i>
-                    <span>Galeri Cloud Unlimited (∞)</span>
-                    <span id="nav-cloud-badge" class="px-2 py-0.5 text-xs rounded-full bg-sky-400 text-pinisi-950 font-extrabold">2</span>
+                    <span>Galeri Cloud (∞)</span>
+                    <span id="nav-cloud-badge" class="px-1.5 py-0.5 text-[11px] rounded-full bg-sky-400 text-pinisi-950 font-extrabold">2</span>
                 </button>
-                <button onclick="switchTab('transport')" id="tab-btn-transport" class="tab-nav-btn elder-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
+                <button onclick="switchTab('transport')" id="tab-btn-transport" class="tab-nav-btn elder-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-white hover:bg-white/20">
                     <i data-lucide="bus" class="w-4 h-4"></i>
                     <span>Trans Mamminasata</span>
                 </button>
-                <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="tab-nav-btn elder-btn flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-white/10 text-white hover:bg-white/20">
+                <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="tab-nav-btn elder-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-white hover:bg-white/20">
                     <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
-                    <span>Dasbor Komando Kota</span>
+                    <span>Dasbor Komando</span>
                 </button>
             </nav>
         </header>
@@ -276,7 +274,7 @@
                             <h2 class="font-display text-lg sm:text-xl font-extrabold text-pinisi-950">Asisten Pelaporan Warga Kota Makassar</h2>
                             <p class="text-xs text-slate-600">Laporkan masalah infrastruktur, drainase, sampah, atau layanan publik dari seluruh 15 kecamatan.</p>
                         </div>
-                        <button onclick="speakLastAssistantMessage()" title="Bacakan Panduan Suara" class="p-2.5 rounded-xl bg-pinisi-100 hover:bg-pinisi-200 text-pinisi-800 transition">
+                        <button onclick="speakLastAssistantMessage()" title="Bacakan Panduan Suara" class="p-2.5 rounded-xl bg-pinisi-100 hover:bg-pinisi-200 text-pinisi-800 transition shrink-0">
                             <i data-lucide="volume-2" class="w-5 h-5"></i>
                         </button>
                     </div>
@@ -290,28 +288,42 @@
                         <div>
                             <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">2. Pilih Kecamatan (15 Wilayah)</label>
                             <select id="kecamatan-select" onchange="updateKelurahanOptions()" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-bold text-pinisi-950 focus:border-pinisi-600 focus:outline-none">
-                                <!-- Populated via JS -->
                             </select>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
                         <div>
-                            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">3. Kelurahan</label>
+                            <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">3. Kelurahan (153 Wilayah Lengkap)</label>
                             <select id="kelurahan-select" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium text-slate-800 focus:border-pinisi-600 focus:outline-none">
-                                <!-- Populated via JS -->
                             </select>
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold uppercase text-slate-600 mb-1">4. Patokan Jalan / Lorong / GPS</label>
                             <div class="flex gap-1.5">
                                 <input type="text" id="location-detail-input" placeholder="Contoh: Jl. AP Pettarani No. 12" class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-xs sm:text-sm font-medium focus:border-pinisi-600 focus:outline-none">
-                                <button onclick="detectUserGPS()" title="Deteksi Koordinat GPS" class="px-3 py-2 rounded-xl bg-pinisi-900 hover:bg-pinisi-800 text-white text-xs font-bold flex items-center gap-1 shrink-0">
+                                <button onclick="detectUserGPS()" id="btn-detect-gps" title="Deteksi Koordinat GPS Asli" class="px-3 py-2 rounded-xl bg-pinisi-900 hover:bg-pinisi-800 text-white text-xs font-bold flex items-center gap-1 shrink-0">
                                     <i data-lucide="map-pin" class="w-3.5 h-3.5 text-losari-400"></i>
                                     <span>GPS</span>
                                 </button>
                             </div>
                         </div>
+                    </div>
+
+                    <!-- Preview Peta Lokasi Real-Time (Muncul saat GPS aktif) -->
+                    <div id="gps-map-preview" class="hidden mb-4 p-3 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-2.5 text-xs">
+                            <div class="w-8 h-8 rounded-lg bg-pinisi-900 text-losari-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="navigation" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-pinisi-950" id="gps-coords-text">Koordinat Terkunci</p>
+                                <p class="text-slate-600 text-[11px]">Siap diverifikasi oleh petugas SKPD lapangan</p>
+                            </div>
+                        </div>
+                        <a id="gps-maps-link" href="https://www.google.com/maps?q=-5.147665,119.432732" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-pinisi-700 hover:bg-pinisi-800 text-white text-xs font-bold shrink-0">
+                            Buka Peta ↗
+                        </a>
                     </div>
 
                     <!-- Simulasi Cepat 1-Klik -->
@@ -396,7 +408,7 @@
                         <div class="p-4 rounded-2xl bg-pinisi-50 border border-pinisi-200 text-xs sm:text-sm text-pinisi-950 space-y-2">
                             <p class="font-bold text-pinisi-800">Sistem Siap Menerima Laporan Warga Makassar</p>
                             <p class="text-slate-600 leading-relaxed">
-                                Setiap laporan warga secara otomatis dianalisis untuk menentukan <strong>SKPD Penanggung Jawab</strong> (Dinas PU, DLH, Dishub, PDAM, atau BPBD), diterbitkan <strong>Nomor Tiket Pelacakan</strong>, dan disimpan permanen di <strong>Brankas Arsip</strong>.
+                                Setiap laporan warga secara otomatis dianalisis untuk menentukan <strong>SKPD Penanggung Jawab</strong> (Dinas PU, DLH, Dishub, PDAM, Dukcapil/Sosial, atau Call Center 112), diterbitkan <strong>Nomor Tiket Pelacakan</strong>, dan disimpan permanen di <strong>Brankas Arsip</strong>.
                             </p>
                         </div>
                     </div>
@@ -406,7 +418,6 @@
                 <div class="pt-3 border-t border-slate-200">
                     <p class="text-[11px] font-bold uppercase text-slate-500 mb-2">Log Sinkronisasi Real-Time Terbaru:</p>
                     <div id="live-activity-feed" class="space-y-2 max-h-48 overflow-y-auto pr-1 text-xs">
-                        <!-- Rendered via JS -->
                     </div>
                 </div>
             </div>
@@ -416,7 +427,6 @@
         <!-- TAB 2: LACAK TIKET & PANTAUAN 15 KECAMATAN -->
         <!-- ========================================== -->
         <section id="tab-panel-tracking" class="hidden space-y-5 animate-fade-in">
-            <!-- Grid Pantauan 15 Kecamatan Kota Makassar -->
             <div class="glass-surface rounded-2xl p-5 sm:p-6 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -428,11 +438,9 @@
                     </button>
                 </div>
                 <div id="kecamatan-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
-                    <!-- Populated via JS -->
                 </div>
             </div>
 
-            <!-- Daftar Tiket Real-Time -->
             <div class="glass-surface rounded-2xl p-5 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
                     <div>
@@ -441,7 +449,6 @@
                     </div>
                 </div>
                 <div id="tickets-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Rendered via JS -->
                 </div>
             </div>
         </section>
@@ -529,7 +536,6 @@
                             </tr>
                         </thead>
                         <tbody id="archive-table-body" class="divide-y divide-slate-200">
-                            <!-- Rendered via JS -->
                         </tbody>
                     </table>
                 </div>
@@ -551,7 +557,6 @@
                     </div>
                 </div>
                 <div id="cloud-vault-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                    <!-- Rendered via JS -->
                 </div>
             </div>
         </section>
@@ -644,6 +649,13 @@
                         <p class="text-[11px] text-indigo-200 mt-1">Cloud Unlimited &amp; Siap Cetak</p>
                     </div>
                 </div>
+
+                <!-- Sebaran Kinerja Per SKPD -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <h3 class="font-display font-bold text-sm text-pinisi-950">Distribusi Beban Laporan Per SKPD Kota Makassar</h3>
+                    <div id="dash-skpd-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -667,24 +679,24 @@
 
     <script>
         // ==========================================
-        // DATA WILAYAH 15 KECAMATAN KOTA MAKASSAR
+        // DATA WILAYAH LENGKAP: 15 KECAMATAN & 153 KELURAHAN KOTA MAKASSAR
         // ==========================================
         const MAKASSAR_WILAYAH = [
-            { kecamatan: "Panakkukang", kelurahan: ["Masale", "Pandang", "Tamamaung", "Karuwisi", "Sinrijala", "Pampang", "Tello Baru"] },
-            { kecamatan: "Tamalate", kelurahan: ["Mannuruki", "Parang Tambung", "Bongaya", "Balang Baru", "Barombong", "Tanjung Merdeka"] },
-            { kecamatan: "Rappocini", kelurahan: ["Banta-Bantaeng", "Rappocini", "Buakana", "Tidung", "Minasa Upa", "Gunung Sari"] },
-            { kecamatan: "Tamalanrea", kelurahan: ["Tamalanrea", "Tamalanrea Indah", "Tamalanrea Jaya", "Buntusu", "Kapasa", "Parangloe"] },
-            { kecamatan: "Biringkanaya", kelurahan: ["Sudiang", "Sudiang Raya", "Paccerakkang", "Daya", "Pai", "Bulurokeng"] },
-            { kecamatan: "Manggala", kelurahan: ["Antang", "Bangkala", "Batua", "Bitowa", "Borong", "Tamangapa"] },
-            { kecamatan: "Makassar", kelurahan: ["Maradekaya", "Maccini", "Maccini Gusung", "Bara-Baraya", "Lariang Bangi"] },
-            { kecamatan: "Ujung Pandang", kelurahan: ["Losari", "Bulogading", "Lae-Lae", "Baru", "Mangkura", "Sawerigading"] },
-            { kecamatan: "Mariso", kelurahan: ["Mattoangin", "Panambungan", "Kunjung Mae", "Lette", "Mario", "Tamarunang"] },
-            { kecamatan: "Mamajang", kelurahan: ["Mamajang Dalam", "Mamajang Luar", "Baji Mappakasunggu", "Labuang Baji", "Mandala"] },
-            { kecamatan: "Wajo", kelurahan: ["Butung", "Ende", "Malimongan", "Mampu", "Melayu", "Pattunuang"] },
-            { kecamatan: "Bontoala", kelurahan: ["Bontoala", "Baraya", "Gaddong", "Layang", "Malimongan Baru", "Tompo Balang"] },
-            { kecamatan: "Tallo", kelurahan: ["Kaluku Bodoa", "Lakkang", "Pannampu", "Rappokalling", "Tallo", "Wala-Walaya"] },
-            { kecamatan: "Ujung Tanah", kelurahan: ["Cambaya", "Camba Berua", "Gusung", "Pattingalloang", "Tabaringan", "Totaka"] },
-            { kecamatan: "Kepulauan Sangkarrang", kelurahan: ["Barrang Lompo", "Barrang Caddi", "Kodingareng"] }
+            { kecamatan: "Panakkukang", kelurahan: ["Karuwisi", "Karuwisi Utara", "Masale", "Pampang", "Panaikang", "Pandang", "Paropo", "Sinrijala", "Tamamaung", "Tello Baru", "Karampuang"] },
+            { kecamatan: "Tamalate", kelurahan: ["Balang Baru", "Barombong", "Bongaya", "Bonto Duri", "Jongaya", "Maccini Sombala", "Mangasa", "Mannuruki", "Pa'baeng-Baeng", "Parang Tambung", "Tanjung Merdeka"] },
+            { kecamatan: "Rappocini", kelurahan: ["Balla Parang", "Banta-Bantaeng", "Bonto Makkio", "Buakana", "Gunung Sari", "Karunrung", "Kassi-Kassi", "Mapala", "Minasa Upa", "Rappocini", "Tidung"] },
+            { kecamatan: "Tamalanrea", kelurahan: ["Bira", "Buntusu", "Kapasa", "Kapasa Raya", "Parangloe", "Tamalanrea", "Tamalanrea Indah", "Tamalanrea Jaya"] },
+            { kecamatan: "Biringkanaya", kelurahan: ["Bakung", "Berua", "Bulurokeng", "Daya", "Katimbang", "Laikang", "Paccerakkang", "Pai", "Sudiang", "Sudiang Raya", "Untia"] },
+            { kecamatan: "Manggala", kelurahan: ["Antang", "Bangkala", "Batua", "Biring Romang", "Bitowa", "Borong", "Manggala", "Tamangapa"] },
+            { kecamatan: "Makassar", kelurahan: ["Bara-Baraya", "Bara-Baraya Selatan", "Bara-Baraya Timur", "Bara-Baraya Utara", "Barana", "Lariang Bangi", "Maccini", "Maccini Gusung", "Maccini Parang", "Maradekaya", "Maradekaya Selatan", "Maradekaya Utara", "Maricaya", "Maricaya Baru"] },
+            { kecamatan: "Ujung Pandang", kelurahan: ["Baru", "Bulogading", "Lae-Lae", "Lajangiru", "Losari", "Maloku", "Mangkura", "Pisang Selatan", "Pisang Utara", "Sawerigading"] },
+            { kecamatan: "Mariso", kelurahan: ["Bontorannu", "Kampung Buyang", "Kunjung Mae", "Lette", "Mario", "Mariso", "Mattoangin", "Panambungan", "Tamarunang"] },
+            { kecamatan: "Mamajang", kelurahan: ["Baji Mappakasunggu", "Bonto Biraeng", "Bonto Lebang", "Karang Anyar", "Labuang Baji", "Mamajang Dalam", "Mamajang Luar", "Mandala", "Maricaya Selatan", "Pa'batang", "Parang", "Sambung Jawa", "Tamparang Keke"] },
+            { kecamatan: "Wajo", kelurahan: ["Butung", "Ende", "Malimongan", "Malimongan Tua", "Mampu", "Melayu", "Melayu Baru", "Pattunuang"] },
+            { kecamatan: "Bontoala", kelurahan: ["Baraya", "Bontoala", "Bontoala Parang", "Bontoala Tua", "Bunga Ejaya", "Gaddong", "Layang", "Malimongan Baru", "Parang Layang", "Timungan Lompoa", "Tompo Balang", "Wajo Baru"] },
+            { kecamatan: "Tallo", kelurahan: ["Buloa", "Bunga Eja Beru", "Kaluku Bodoa", "Kalukuang", "La'latang", "Lakkang", "Lembo", "Pannampu", "Rappojawa", "Rappokalling", "Suangga", "Tallo", "Tammua", "Ujung Pandang Baru", "Wala-Walaya"] },
+            { kecamatan: "Ujung Tanah", kelurahan: ["Camba Berua", "Cambaya", "Gusung", "Pattingalloang", "Pattingalloang Baru", "Tabaringan", "Tamalabba", "Totaka", "Ujung Tanah"] },
+            { kecamatan: "Kepulauan Sangkarrang", kelurahan: ["Barrang Caddi", "Barrang Lompo", "Kodingareng"] }
         ];
 
         // ==========================================
@@ -766,6 +778,7 @@
         let cloudVaultData = [...defaultCloudVault];
         let archivedRecords = [];
         let activeTab = 'chat';
+        let currentUserRole = 'citizen';
         let selectedKecamatanFilter = 'ALL';
         let currentAttachedPhoto = null;
         let syncChannel = null;
@@ -800,25 +813,30 @@
             const room = document.getElementById('sync-room-input')?.value.trim() || 'makassar-kota-2026';
             const savedTickets = localStorage.getItem(`lapormakassar_tickets_${room}`);
             if (savedTickets) {
-                try { ticketsData = JSON.parse(savedTickets); } catch (e) {}
+                try { ticketsData = JSON.parse(savedTickets); } catch (e) { ticketsData = [...defaultTickets]; }
             } else {
                 ticketsData = [...defaultTickets];
             }
             const savedVault = localStorage.getItem(`lapormakassar_vault_${room}`);
             if (savedVault) {
-                try { cloudVaultData = JSON.parse(savedVault); } catch (e) {}
+                try { cloudVaultData = JSON.parse(savedVault); } catch (e) { cloudVaultData = [...defaultCloudVault]; }
             } else {
                 cloudVaultData = [...defaultCloudVault];
             }
             const savedArchive = localStorage.getItem(`lapormakassar_archive_${room}`);
             if (savedArchive) {
-                try {
-                    archivedRecords = JSON.parse(savedArchive);
-                } catch (e) {
-                    archivedRecords = [];
-                }
+                try { archivedRecords = JSON.parse(savedArchive); } catch (e) { archivedRecords = []; }
             } else {
                 archivedRecords = [];
+            }
+
+            const savedWalikota = localStorage.getItem('lapormakassar_photo_walikota');
+            const savedWakil = localStorage.getItem('lapormakassar_photo_wakil');
+            if (savedWalikota && document.getElementById('img-walikota')) {
+                document.getElementById('img-walikota').src = savedWalikota;
+            }
+            if (savedWakil && document.getElementById('img-wakil')) {
+                document.getElementById('img-wakil').src = savedWakil;
             }
             syncTicketsIntoArchive(false);
         }
@@ -915,6 +933,7 @@
 
         function copySyncRoom() {
             const input = document.getElementById('sync-room-input');
+            if (!input) return;
             input.select();
             document.execCommand('copy');
             showToast(`Kode Ruang Sync "${input.value}" disalin!`, 'success');
@@ -936,234 +955,70 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
-                document.getElementById(imgId).src = e.target.result;
-                showToast('Foto pimpinan Pemerintah Kota Makassar diperbarui!', 'success');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        // ==========================================
-        // NAVIGASI TAB
-        // ==========================================
-        function switchTab(tabId) {
-            activeTab = tabId;
-            ['chat', 'tracking', 'archive', 'cloud', 'transport', 'dashboard'].forEach(t => {
-                const panel = document.getElementById(`tab-panel-${t}`);
-                const btn = document.getElementById(`tab-btn-${t}`);
-                if (t === tabId) {
-                    panel.classList.remove('hidden');
-                    btn.classList.remove('bg-white/10', 'text-white', 'hover:bg-white/20');
-                    btn.classList.add('bg-losari-400', 'text-pinisi-950', 'shadow-md');
-                } else {
-                    panel.classList.add('hidden');
-                    btn.classList.add('bg-white/10', 'text-white', 'hover:bg-white/20');
-                    btn.classList.remove('bg-losari-400', 'text-pinisi-950', 'shadow-md');
-                }
-            });
-
-            if (tabId === 'tracking') renderTickets();
-            if (tabId === 'archive') renderArchive();
-            if (tabId === 'cloud') renderCloudVault();
-            if (tabId === 'dashboard') updateDashboardMetrics();
-        }
-
-        // ==========================================
-        // PELAPORAN WARGA & KLASIFIKASI OTOMATIS
-        // ==========================================
-        function detectUserGPS() {
-            const locInput = document.getElementById('location-detail-input');
-            locInput.value = "Koordinat GPS: -5.147665, 119.432732 (Terverifikasi Satelit Makassar)";
-            showToast('Titik koordinat GPS Kota Makassar berhasil disematkan!', 'success');
-        }
-
-        function runQuickScenario(type) {
-            const textInput = document.getElementById('report-text-input');
-            const kecSel = document.getElementById('kecamatan-select');
-            const locInput = document.getElementById('location-detail-input');
-
-            if (type === 'drainase') {
-                kecSel.value = 'Panakkukang';
-                updateKelurahanOptions();
-                locInput.value = 'Jl. Pengayoman depan Pasar Segar';
-                textInput.value = 'Saluran drainase tersumbat sampah plastik sehingga air meluap ke badan jalan saat hujan.';
-            } else if (type === 'jalan') {
-                kecSel.value = 'Tamalate';
-                updateKelurahanOptions();
-                locInput.value = 'Jl. Sultan Alauddin dekat batas kota';
-                textInput.value = 'Terdapat jalan berlubang cukup dalam dan dua tiang lampu penerangan jalan padam di malam hari.';
-            } else if (type === 'sampah') {
-                kecSel.value = 'Manggala';
-                updateKelurahanOptions();
-                locInput.value = 'Jl. Antang Raya simpang terminal';
-                textInput.value = 'Tumpukan sampah rumah tangga belum terangkut sejak pagi dan menimbulkan bau tidak sedap.';
-            } else if (type === 'pulau') {
-                kecSel.value = 'Kepulauan Sangkarrang';
-                updateKelurahanOptions();
-                locInput.value = 'Dermaga Selatan Pulau Kodingareng';
-                textInput.value = 'Pagar pengaman dermaga tambat perahu warga mengalami korosi dan butuh perbaikan segera.';
-            } else if (type === 'lainnya') {
-                kecSel.value = 'Ujung Pandang';
-                updateKelurahanOptions();
-                locInput.value = 'Sekitar Fasilitas Umum / Ruang Terbuka Publik';
-                textInput.value = '[Keluhan Lainnya] Mohon penertiban dan perbaikan fasilitas layanan umum di lingkungan kami demi kenyamanan warga.';
-            }
-            attachSampleFieldPhoto();
-            lucide.createIcons();
-        }
-
-        function handlePhotoUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
                 const img = new Image();
                 img.onload = () => {
                     const canvas = document.createElement('canvas');
-                    const maxW = 640;
-                    const scale = Math.min(1, maxW / img.width);
-                    canvas.width = img.width * scale;
-                    canvas.height = img.height * scale;
+                    canvas.width = 240;
+                    canvas.height = 240;
                     const ctx = canvas.getContext('2d');
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                    currentAttachedPhoto = canvas.toDataURL('image/jpeg', 0.72);
-                    showAttachedPhotoUI(file.name);
+                    ctx.drawImage(img, 0, 0, 240, 240);
+                    const compressed = canvas.toDataURL('image/jpeg', 0.85);
+                    document.getElementById(imgId).src = compressed;
+                    const storageKey = imgId === 'img-walikota' ? 'lapormakassar_photo_walikota' : 'lapormakassar_photo_wakil';
+                    try { localStorage.setItem(storageKey, compressed); } catch (err) {}
+                    showToast('Foto pimpinan tersimpan permanen di browser!', 'success');
                 };
                 img.src = e.target.result;
             };
             reader.readAsDataURL(file);
         }
 
-        function attachSampleFieldPhoto() {
-            const kec = document.getElementById('kecamatan-select').value;
-            currentAttachedPhoto = `https://placehold.co/480x300/0c4a6e/fbbf24?text=Bukti+Lapangan+${encodeURIComponent(kec)}`;
-            showAttachedPhotoUI(`Bukti_Lapangan_${kec}.jpg`);
+        function setUserRole(role) {
+            currentUserRole = role;
+            const btnCit = document.getElementById('role-btn-citizen');
+            const btnOp = document.getElementById('role-btn-operator');
+            if (role === 'operator') {
+                btnOp.className = 'px-3 py-1 rounded-lg bg-emerald-400 text-pinisi-950 font-extrabold transition';
+                btnCit.className = 'px-3 py-1 rounded-lg text-white hover:bg-white/10 font-bold transition';
+                showToast('Mode Operator SKPD aktif: Tombol tindak lanjut & penyelesaian tiket dibuka.', 'info');
+            } else {
+                btnCit.className = 'px-3 py-1 rounded-lg bg-losari-400 text-pinisi-950 font-extrabold transition';
+                btnOp.className = 'px-3 py-1 rounded-lg text-white hover:bg-white/10 font-bold transition';
+                showToast('Mode Warga aktif: Tampilan pelaporan publik.', 'info');
+            }
+            renderTickets();
         }
 
-        function showAttachedPhotoUI(label) {
-            const box = document.getElementById('attached-photo-preview');
-            document.getElementById('attached-photo-img').src = currentAttachedPhoto;
-            document.getElementById('attached-photo-label').textContent = `Terlampir: ${label}`;
-            box.classList.remove('hidden');
-            box.classList.add('flex');
-        }
-
-        function clearAttachedPhoto() {
-            currentAttachedPhoto = null;
-            const box = document.getElementById('attached-photo-preview');
-            box.classList.add('hidden');
-            box.classList.remove('flex');
-        }
-
-        function classifyReport(text) {
-            const lower = text.toLowerCase();
-            if (lower.includes('drainase') || lower.includes('banjir') || lower.includes('lubang') || lower.includes('jalan')) {
-                return { skpd: 'Dinas Pekerjaan Umum (PU)', urgency: 'Tinggi', sla: 'Maks. 2 Jam Respon' };
-            }
-            if (lower.includes('sampah') || lower.includes('bau') || lower.includes('pohon')) {
-                return { skpd: 'Dinas Lingkungan Hidup (DLH)', urgency: 'Tinggi', sla: 'Maks. 1 Jam Armada' };
-            }
-            if (lower.includes('lampu') || lower.includes('macet') || lower.includes('dermaga') || lower.includes('bus')) {
-                return { skpd: 'Dinas Perhubungan (Dishub)', urgency: 'Sedang', sla: 'Maks. 3 Jam Teknisi' };
-            }
-            return { skpd: 'Kecamatan & Call Center 112 Makassar', urgency: 'Sedang', sla: 'Maks. 1 Jam Triase' };
-        }
-
-        function submitCitizenReport() {
-            const text = document.getElementById('report-text-input').value.trim();
-            if (!text) {
-                showToast('Mohon tuliskan uraian laporan terlebih dahulu.', 'error');
-                return;
-            }
-
-            const reporter = document.getElementById('reporter-name-input').value.trim() || 'Warga Kota Makassar (Anonim)';
-            const kecamatan = document.getElementById('kecamatan-select').value;
-            const kelurahan = document.getElementById('kelurahan-select').value;
-            const detailLoc = document.getElementById('location-detail-input').value.trim() || `Wilayah Kel. ${kelurahan}`;
-            const fullLocation = `${detailLoc}, Kel. ${kelurahan}, Kec. ${kecamatan}`;
-
-            const triage = classifyReport(text);
-            const ticketId = `MKS-2026-${Math.floor(100 + Math.random() * 899)}`;
-
-            const newTicket = {
-                id: ticketId,
-                title: text.length > 52 ? text.slice(0, 52) + '...' : text,
-                kecamatan: kecamatan,
-                location: fullLocation,
-                reporter: reporter,
-                skpd: triage.skpd,
-                urgency: triage.urgency,
-                status: 'Terverifikasi',
-                progressStep: 2,
-                photoUrl: currentAttachedPhoto,
-                notes: text
-            };
-
-            ticketsData.unshift(newTicket);
-
-            if (currentAttachedPhoto) {
-                cloudVaultData.unshift({
-                    id: `CLD-${Math.floor(100 + Math.random() * 899)}`,
-                    title: `${newTicket.title} (${kecamatan})`,
-                    kecamatan: kecamatan,
-                    timestamp: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + ' WITA',
-                    photoUrl: currentAttachedPhoto
-                });
-            }
-
-            broadcastStateUpdate();
+        // ==========================================
+        // NAVIGASI TAB & PEMBARUAN TAMPILAN
+        // ==========================================
+        function switchTab(tabName) {
+            activeTab = tabName;
+            const tabs = ['chat', 'tracking', 'archive', 'cloud', 'transport', 'dashboard'];
+            tabs.forEach(t => {
+                const panel = document.getElementById(`tab-panel-${t}`);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                if (panel) panel.classList.toggle('hidden', t !== tabName);
+                if (btn) {
+                    if (t === tabName) {
+                        btn.className = 'tab-nav-btn elder-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-losari-400 text-pinisi-950 shadow-md';
+                    } else {
+                        btn.className = 'tab-nav-btn elder-btn flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold transition-all bg-white/10 text-white hover:bg-white/20';
+                    }
+                }
+            });
             refreshAllCountsAndViews();
-
-            // Update panel hasil klasifikasi + Ucapan Terima Kasih
-            document.getElementById('triage-result-box').innerHTML = `
-                <div class="p-4 rounded-2xl bg-emerald-50 border-2 border-emerald-300 space-y-2.5 animate-fade-in">
-                    <div class="flex items-center justify-between">
-                        <span class="px-2.5 py-0.5 rounded-md bg-emerald-600 text-white text-xs font-extrabold">TIKET DITERBITKAN &amp; DIARSIPKAN</span>
-                        <span class="font-mono text-xs font-extrabold text-pinisi-950">${ticketId}</span>
-                    </div>
-                    <p class="text-xs sm:text-sm font-bold text-slate-900">${escapeHtml(newTicket.title)}</p>
-                    <div class="grid grid-cols-2 gap-2 text-xs bg-white p-2.5 rounded-xl border border-emerald-200">
-                        <div><span class="text-slate-500 block">SKPD Tujuan:</span><strong class="text-pinisi-900">${triage.skpd}</strong></div>
-                        <div><span class="text-slate-500 block">Target SLA:</span><strong class="text-emerald-700">${triage.sla}</strong></div>
-                    </div>
-                    <div class="p-3 rounded-xl bg-gradient-to-r from-pinisi-900 to-pinisi-800 text-white text-xs space-y-1">
-                        <p class="font-extrabold text-losari-400 flex items-center gap-1.5">
-                            <i data-lucide="heart-handshake" class="w-4 h-4"></i>
-                            <span>Terima Kasih Telah Melaporkan &amp; Membantu Pemerintah Makassar!</span>
-                        </p>
-                        <p class="text-sky-100 text-[11px] leading-relaxed">
-                            Kontribusi Anda membantu percepatan penanganan lapangan dan tersimpan permanen di Brankas Arsip Kota Makassar.
-                        </p>
-                    </div>
-                </div>
-            `;
-            lucide.createIcons();
-
-            addActivityLog(`Tiket ${ticketId} (Kec. ${kecamatan}) diteruskan ke ${triage.skpd} & diarsipkan.`);
-            lastSpokenGuidance = `Terima kasih telah melaporkan dan membantu Pemerintah Kota Makassar. Laporan Anda dari Kecamatan ${kecamatan} dengan nomor tiket ${ticketId} telah diteruskan ke ${triage.skpd}.`;
-
-            document.getElementById('report-text-input').value = '';
-            clearAttachedPhoto();
-            showToast(`Terima kasih telah melapor! Tiket ${ticketId} tersimpan ke Brankas Arsip.`, 'success');
         }
 
-        function addActivityLog(msg) {
-            const feed = document.getElementById('live-activity-feed');
-            if (!feed) return;
-            const time = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-            const item = document.createElement('div');
-            item.className = "p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex items-start gap-2";
-            item.innerHTML = `<span class="font-mono text-[10px] font-bold text-pinisi-700 shrink-0">${time}</span><span class="text-slate-700">${escapeHtml(msg)}</span>`;
-            feed.prepend(item);
-        }
-
-        // ==========================================
-        // RENDERING KECAMATAN, TIKET, ARSIP & CLOUD
-        // ==========================================
         function refreshAllCountsAndViews() {
-            document.getElementById('nav-ticket-badge').textContent = ticketsData.length;
-            const arcBadge = document.getElementById('nav-archive-badge');
-            if (arcBadge) arcBadge.textContent = archivedRecords.length;
-            document.getElementById('nav-cloud-badge').textContent = cloudVaultData.length;
+            const ticketBadge = document.getElementById('nav-ticket-badge');
+            const archiveBadge = document.getElementById('nav-archive-badge');
+            const cloudBadge = document.getElementById('nav-cloud-badge');
+
+            if (ticketBadge) ticketBadge.textContent = ticketsData.length;
+            if (archiveBadge) archiveBadge.textContent = archivedRecords.length;
+            if (cloudBadge) cloudBadge.textContent = cloudVaultData.length;
+
             renderKecamatanGrid();
             renderTickets();
             renderArchive();
@@ -1180,10 +1035,10 @@
                 return `
                     <button onclick="filterTicketsByKecamatan('${w.kecamatan}')" class="p-3 rounded-xl border text-left transition ${isSelected ? 'bg-pinisi-900 text-white border-losari-400 shadow-md' : 'bg-white hover:bg-pinisi-50 border-slate-200 text-slate-900'}">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase ${isSelected ? 'text-losari-400' : 'text-pinisi-600'}">Kecamatan</span>
-                            <span class="px-1.5 py-0.5 rounded-md text-[10px] font-extrabold ${count > 0 ? 'bg-amber-400 text-pinisi-950' : 'bg-slate-100 text-slate-500'}">${count}</span>
+                            <span class="text-xs font-extrabold truncate">${escapeHtml(w.kecamatan)}</span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${count > 0 ? 'bg-losari-400 text-pinisi-950' : 'bg-slate-100 text-slate-500'}">${count}</span>
                         </div>
-                        <p class="font-display font-bold text-xs sm:text-sm mt-1 truncate">${w.kecamatan}</p>
+                        <p class="text-[10px] mt-1 ${isSelected ? 'text-sky-200' : 'text-slate-500'}">${w.kelurahan.length} Kelurahan</p>
                     </button>
                 `;
             }).join('');
@@ -1191,9 +1046,12 @@
 
         function filterTicketsByKecamatan(kec) {
             selectedKecamatanFilter = kec;
-            document.getElementById('tracking-filter-label').textContent = kec === 'ALL'
-                ? 'Menampilkan seluruh laporan aktif & selesai lintas SKPD'
-                : `Menampilkan laporan wilayah Kecamatan ${kec}`;
+            const label = document.getElementById('tracking-filter-label');
+            if (label) {
+                label.textContent = kec === 'ALL'
+                    ? 'Menampilkan seluruh laporan aktif & selesai lintas SKPD'
+                    : `Menampilkan laporan wilayah Kecamatan ${kec}`;
+            }
             renderKecamatanGrid();
             renderTickets();
         }
@@ -1207,7 +1065,7 @@
                 : ticketsData.filter(t => t.kecamatan === selectedKecamatanFilter);
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="col-span-2 p-8 text-center rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-sm font-medium">Belum ada laporan aktif pada wilayah Kecamatan ${selectedKecamatanFilter}.</div>`;
+                container.innerHTML = `<div class="col-span-2 p-8 text-center rounded-2xl bg-slate-50 border border-slate-200 text-slate-500 text-sm font-medium">Belum ada laporan aktif pada wilayah Kecamatan ${escapeHtml(selectedKecamatanFilter)}.</div>`;
                 return;
             }
 
@@ -1229,7 +1087,12 @@
                         </div>
                         <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
                             <span class="text-[11px] text-slate-500">Pelapor: ${escapeHtml(ticket.reporter)}</span>
-                            ${!isDone ? `<button onclick="advanceTicketProgress('${ticket.id}')" class="px-3 py-1.5 rounded-lg bg-pinisi-900 hover:bg-pinisi-800 text-white text-xs font-bold transition">Simulasi Progres SKPD →</button>` : `<span class="text-xs font-bold text-emerald-600">✓ Terarsip Tuntas</span>`}
+                            ${isDone
+                                ? `<span class="text-xs font-bold text-emerald-600">✓ Terarsip Tuntas</span>`
+                                : currentUserRole === 'operator'
+                                    ? `<button onclick="advanceTicketProgress('${ticket.id}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-xs">Verifikasi Selesai (SKPD) ✓</button>`
+                                    : `<span class="text-[11px] font-semibold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">Menunggu Tindak Lanjut SKPD</span>`
+                            }
                         </div>
                     </div>
                 `;
@@ -1245,6 +1108,7 @@
             ticket.notes = 'Penanganan lapangan oleh SKPD telah selesai dan diverifikasi tuntas.';
             broadcastStateUpdate();
             refreshAllCountsAndViews();
+            addActivityLog(`Tiket ${ticketId} ditandai SELESAI oleh Operator SKPD.`);
             showToast(`Tiket ${ticketId} selesai ditangani & diperbarui di Brankas Arsip!`, 'success');
         }
 
@@ -1348,112 +1212,111 @@
             const totalEl = document.getElementById('dash-total-tickets');
             const rateEl = document.getElementById('dash-completion-rate');
             const arcEl = document.getElementById('dash-archive-count');
+            const skpdBox = document.getElementById('dash-skpd-breakdown');
             const doneCount = ticketsData.filter(t => t.status === 'Selesai').length;
             const pct = ticketsData.length > 0 ? Math.round((doneCount / ticketsData.length) * 100) : 0;
             if (totalEl) totalEl.textContent = ticketsData.length;
             if (rateEl) rateEl.textContent = `${pct}%`;
             if (arcEl) arcEl.textContent = archivedRecords.length;
+
+            if (skpdBox) {
+                const counts = {};
+                ticketsData.forEach(t => {
+                    counts[t.skpd] = (counts[t.skpd] || 0) + 1;
+                });
+                skpdBox.innerHTML = Object.entries(counts).map(([skpd, num]) => `
+                    <div class="p-3 rounded-xl bg-white border border-slate-200 flex items-center justify-between gap-2">
+                        <span class="font-semibold text-slate-800">${escapeHtml(skpd)}</span>
+                        <span class="px-2 py-0.5 rounded-lg bg-pinisi-900 text-losari-400 font-extrabold">${num}</span>
+                    </div>
+                `).join('');
+            }
         }
 
         // ==========================================
-        // EKSPOR ARSIP (EXCEL, WORD & JSON)
+        // EKSPOR ARSIP (EXCEL, WORD, JSON)
         // ==========================================
         function exportArchiveExcel() {
-            const rowsHtml = archivedRecords.map((a, idx) => `
+            const rows = archivedRecords.map(r => `
                 <tr>
-                    <td>${idx + 1}</td>
-                    <td>${escapeHtml(a.archiveCode)}</td>
-                    <td>${escapeHtml(a.archivedAt)}</td>
-                    <td>Kec. ${escapeHtml(a.kecamatan)}</td>
-                    <td>${escapeHtml(a.location)}</td>
-                    <td>${escapeHtml(a.title)}</td>
-                    <td>${escapeHtml(a.reporter)}</td>
-                    <td>${escapeHtml(a.skpd)}</td>
-                    <td>${escapeHtml(a.urgency)}</td>
-                    <td>${escapeHtml(a.status)}</td>
+                    <td>${escapeHtml(r.archiveCode)}</td>
+                    <td>${escapeHtml(r.archivedAt)}</td>
+                    <td>Kec. ${escapeHtml(r.kecamatan)}</td>
+                    <td>${escapeHtml(r.location)}</td>
+                    <td>${escapeHtml(r.title)}</td>
+                    <td>${escapeHtml(r.reporter)}</td>
+                    <td>${escapeHtml(r.skpd)}</td>
+                    <td>${escapeHtml(r.status)}</td>
                 </tr>
             `).join('');
 
-            const tableHtml = `
+            const html = `
                 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel">
                 <head><meta charset="UTF-8"></head>
                 <body>
-                    <h3>ARSIP DIGITAL LAYANAN PUBLIK KOTA MAKASSAR (LAPORMAKASSAR MULIA)</h3>
-                    <p>Pemerintah Kota Makassar • Periode 2025–2030 (Wali Kota Munafri Arifuddin & Wakil Wali Kota Aliyah Mustika Ilham)</p>
+                    <h3>REKAPITULASI ARSIP PENGADUAN WARGA — PEMERINTAH KOTA MAKASSAR</h3>
                     <table border="1">
                         <thead>
-                            <tr style="background:#0f172a;color:#ffffff;font-weight:bold;">
-                                <th>No</th><th>Kode Arsip</th><th>Waktu Arsip</th><th>Kecamatan</th><th>Lokasi Lengkap</th>
-                                <th>Perihal Laporan</th><th>Pelapor</th><th>SKPD Tujuan</th><th>Urgensi</th><th>Status</th>
+                            <tr>
+                                <th>Kode Arsip</th><th>Waktu</th><th>Kecamatan</th><th>Lokasi</th><th>Perihal</th><th>Pelapor</th><th>SKPD</th><th>Status</th>
                             </tr>
                         </thead>
-                        <tbody>${rowsHtml}</tbody>
+                        <tbody>${rows}</tbody>
                     </table>
                 </body>
                 </html>
             `;
-            const blob = new Blob([tableHtml], { type: 'application/vnd.ms-excel;charset=utf-8;' });
-            triggerFileDownload(blob, `Arsip_LaporMakassar_${new Date().toISOString().slice(0,10)}.xls`);
-            showToast('File Arsip Excel (.xls) berhasil diunduh!', 'success');
+            triggerDownload(new Blob([html], { type: 'application/vnd.ms-excel' }), 'Arsip_LaporMakassar_MULIA.xls');
+            showToast('File Rekap Excel (.xls) berhasil diunduh!', 'success');
         }
 
         function exportArchiveWord() {
-            const itemsHtml = archivedRecords.map((a, idx) => `
+            const rows = archivedRecords.map((r, i) => `
                 <tr>
-                    <td>${idx + 1}</td>
-                    <td><strong>${escapeHtml(a.archiveCode)}</strong><br><small>${escapeHtml(a.archivedAt)}</small></td>
-                    <td><strong>Kec. ${escapeHtml(a.kecamatan)}</strong><br>${escapeHtml(a.location)}</td>
-                    <td><strong>${escapeHtml(a.title)}</strong><br><small>Pelapor: ${escapeHtml(a.reporter)}</small></td>
-                    <td>${escapeHtml(a.skpd)}</td>
-                    <td><strong>${escapeHtml(a.status)}</strong></td>
+                    <td>${i + 1}</td>
+                    <td>${escapeHtml(r.archiveCode)}</td>
+                    <td>Kec. ${escapeHtml(r.kecamatan)} - ${escapeHtml(r.location)}</td>
+                    <td>${escapeHtml(r.title)}</td>
+                    <td>${escapeHtml(r.skpd)}</td>
+                    <td>${escapeHtml(r.status)}</td>
                 </tr>
             `).join('');
 
-            const docHtml = `
+            const html = `
                 <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
-                <head><meta charset="UTF-8"><style>
-                    body { font-family: Arial, sans-serif; font-size: 11pt; }
-                    h2, h3 { text-align: center; margin: 2px 0; }
-                    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
-                    th, td { border: 1px solid #333; padding: 6px 8px; text-align: left; vertical-align: top; }
-                    th { background-color: #1e3a8a; color: #ffffff; }
-                </style></head>
-                <body>
-                    <h2>PEMERINTAH KOTA MAKASSAR</h2>
-                    <h3>BERITA ACARA ARSIP DIGITAL LAYANAN PUBLIK (LAPORMAKASSAR MULIA)</h3>
-                    <p style="text-align:center;">Periode 2025–2030 • Wali Kota Munafri Arifuddin, S.H. & Wakil Wali Kota Hj. Aliyah Mustika Ilham, S.E., M.A.P.</p>
+                <head><meta charset="UTF-8"></head>
+                <body style="font-family: Arial, sans-serif;">
+                    <h2 style="text-align:center;">PEMERINTAH KOTA MAKASSAR<br>BERITA ACARA REKAPITULASI LAYANAN PUBLIK TERPADU</h2>
+                    <p style="text-align:center;">Periode 2025–2030 • Visi Makassar MULIA (Unggul, Inklusif, Aman, dan Berkelanjutan)</p>
                     <hr>
-                    <p>Dicetak pada: ${new Date().toLocaleString('id-ID')} WITA • Total Dokumen Terarsip: <strong>${archivedRecords.length} Laporan</strong></p>
-                    <table>
+                    <table border="1" cellspacing="0" cellpadding="6" width="100%">
                         <thead>
-                            <tr>
-                                <th>No</th><th>Kode & Waktu</th><th>Wilayah</th><th>Uraian Laporan</th><th>SKPD</th><th>Status</th>
+                            <tr style="background:#082f49;color:#ffffff;">
+                                <th>No</th><th>Kode Arsip</th><th>Wilayah &amp; Lokasi</th><th>Perihal Pengaduan</th><th>SKPD Tujuan</th><th>Status</th>
                             </tr>
                         </thead>
-                        <tbody>${itemsHtml}</tbody>
+                        <tbody>${rows}</tbody>
                     </table>
                 </body>
                 </html>
             `;
-            const blob = new Blob([docHtml], { type: 'application/msword;charset=utf-8;' });
-            triggerFileDownload(blob, `Berita_Acara_Arsip_Makassar_${new Date().toISOString().slice(0,10)}.doc`);
-            showToast('Berita Acara Arsip Word (.doc) berhasil diunduh!', 'success');
+            triggerDownload(new Blob([html], { type: 'application/msword' }), 'Berita_Acara_LaporMakassar_MULIA.doc');
+            showToast('Dokumen Berita Acara Word (.doc) berhasil diunduh!', 'success');
         }
 
         function exportArchiveJson() {
-            const payload = {
-                system: "LaporMakassar MULIA - Pemerintah Kota Makassar",
+            const payload = JSON.stringify({
                 exportedAt: new Date().toISOString(),
-                totalArchives: archivedRecords.length,
+                city: "Kota Makassar",
+                totalRecords: archivedRecords.length,
                 archives: archivedRecords,
-                cloudMediaVault: cloudVaultData
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            triggerFileDownload(blob, `Backup_Cloud_LaporMakassar_${new Date().toISOString().slice(0,10)}.json`);
-            showToast('Cadangan penuh Arsip & Media Cloud (.json) berhasil diunduh!', 'success');
+                cloudMedia: cloudVaultData
+            }, null, 2);
+            triggerDownload(new Blob([payload], { type: 'application/json' }), 'Backup_Cloud_LaporMakassar.json');
+            showToast('Cadangan penuh Backup JSON berhasil diunduh!', 'success');
         }
 
-        function triggerFileDownload(blob, filename) {
+        function triggerDownload(blob, filename) {
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
@@ -1465,15 +1328,237 @@
         }
 
         // ==========================================
-        // SUARA (TTS) & UTILITAS
+        // PELAPORAN WARGA & KLASIFIKASI OTOMATIS
+        // ==========================================
+        function detectUserGPS() {
+            const locInput = document.getElementById('location-detail-input');
+            const mapPreview = document.getElementById('gps-map-preview');
+            const coordsText = document.getElementById('gps-coords-text');
+            const mapsLink = document.getElementById('gps-maps-link');
+
+            const applyCoords = (lat, lng, sourceLabel) => {
+                const latFixed = Number(lat).toFixed(6);
+                const lngFixed = Number(lng).toFixed(6);
+                locInput.value = `GPS (${sourceLabel}): ${latFixed}, ${lngFixed}`;
+                if (mapPreview && coordsText && mapsLink) {
+                    coordsText.textContent = `Koordinat ${sourceLabel}: ${latFixed}, ${lngFixed}`;
+                    mapsLink.href = `https://www.google.com/maps?q=${latFixed},${lngFixed}`;
+                    mapPreview.classList.remove('hidden');
+                }
+                showToast(`Koordinat GPS (${sourceLabel}) berhasil disematkan!`, 'success');
+            };
+
+            if ('geolocation' in navigator) {
+                showToast('Mendeteksi titik GPS perangkat Anda...', 'info');
+                navigator.geolocation.getCurrentPosition(
+                    (pos) => applyCoords(pos.coords.latitude, pos.coords.longitude, 'Satelit Perangkat'),
+                    () => applyCoords(-5.147665, 119.432732, 'Pusat Kota Makassar'),
+                    { timeout: 6000 }
+                );
+            } else {
+                applyCoords(-5.147665, 119.432732, 'Pusat Kota Makassar');
+            }
+        }
+
+        function runQuickScenario(type) {
+            const textInput = document.getElementById('report-text-input');
+            const locInput = document.getElementById('location-detail-input');
+            const kecSel = document.getElementById('kecamatan-select');
+
+            if (type === 'drainase') {
+                kecSel.value = 'Panakkukang';
+                updateKelurahanOptions();
+                locInput.value = 'Jl. AP Pettarani depan Kantor Pos';
+                textInput.value = 'Saluran drainase tersumbat sedimen menyebabkan genangan air setinggi 25 cm saat hujan.';
+            } else if (type === 'jalan') {
+                kecSel.value = 'Tamalate';
+                updateKelurahanOptions();
+                locInput.value = 'Jl. Metro Tanjung Bunga';
+                textInput.value = 'Tiga tiang lampu penerangan jalan umum (PJU) padam dan terdapat lubang jalan berisiko bagi pengendara.';
+            } else if (type === 'sampah') {
+                kecSel.value = 'Rappocini';
+                updateKelurahanOptions();
+                locInput.value = 'Jl. Hertasning Raya';
+                textInput.value = 'Tumpukan sampah rumah tangga belum terangkut sejak pagi hari dan menimbulkan bau menyengat.';
+            } else if (type === 'pulau') {
+                kecSel.value = 'Kepulauan Sangkarrang';
+                updateKelurahanOptions();
+                locInput.value = 'Dermaga Tambat Perahu Barrang Lompo';
+                textInput.value = 'Papan kayu tambatan perahu nelayan di dermaga pulau lapuk dan membutuhkan perbaikan segera.';
+            } else {
+                locInput.value = 'Jl. Ahmad Yani, Makassar';
+                textInput.value = 'Permohonan penertiban parkir liar di bahu jalan serta perbaikan rambu penyeberangan pejalan kaki.';
+            }
+            showToast('Contoh laporan wilayah berhasil diisi. Silakan klik "Kirim & Arsipkan Real-Time".', 'info');
+        }
+
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 640;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    currentAttachedPhoto = canvas.toDataURL('image/jpeg', 0.78);
+                    showAttachedPhotoPreview(currentAttachedPhoto, file.name);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function attachSampleFieldPhoto() {
+            currentAttachedPhoto = "https://placehold.co/600x380/0c4a6e/fbbf24?text=Bukti+Lapangan+Makassar+MULIA";
+            showAttachedPhotoPreview(currentAttachedPhoto, "Bukti_Lapangan_Makassar.jpg");
+            showToast('Contoh foto bukti lapangan berhasil dilampirkan!', 'info');
+        }
+
+        function showAttachedPhotoPreview(url, label) {
+            const box = document.getElementById('attached-photo-preview');
+            const img = document.getElementById('attached-photo-img');
+            const lbl = document.getElementById('attached-photo-label');
+            if (box && img && lbl) {
+                img.src = url;
+                lbl.textContent = label;
+                box.classList.remove('hidden');
+                box.classList.add('flex');
+            }
+        }
+
+        function clearAttachedPhoto() {
+            currentAttachedPhoto = null;
+            const box = document.getElementById('attached-photo-preview');
+            if (box) {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }
+        }
+
+        function classifyReport(text) {
+            const lower = text.toLowerCase();
+            if (lower.includes('drainase') || lower.includes('banjir') || lower.includes('genang') || lower.includes('lubang') || lower.includes('jalan') || lower.includes('jembatan') || lower.includes('got') || lower.includes('tanggul')) {
+                return { skpd: 'Dinas Pekerjaan Umum (PU)', urgency: 'Tinggi', sla: 'Maks. 2 Jam Respon' };
+            }
+            if (lower.includes('sampah') || lower.includes('bau') || lower.includes('pohon') || lower.includes('kotor') || lower.includes('limbah') || lower.includes('taman') || lower.includes('selokan')) {
+                return { skpd: 'Dinas Lingkungan Hidup (DLH)', urgency: 'Tinggi', sla: 'Maks. 1 Jam Armada' };
+            }
+            if (lower.includes('lampu') || lower.includes('pju') || lower.includes('macet') || lower.includes('dermaga') || lower.includes('bus') || lower.includes('parkir') || lower.includes('rambu') || lower.includes('pelabuhan')) {
+                return { skpd: 'Dinas Perhubungan (Dishub)', urgency: 'Sedang', sla: 'Maks. 3 Jam Teknisi' };
+            }
+            if (lower.includes('air') || lower.includes('pdam') || lower.includes('pipa') || lower.includes('bocor') || lower.includes('keruh')) {
+                return { skpd: 'Perumda Air Minum (PDAM) Makassar', urgency: 'Tinggi', sla: 'Maks. 2 Jam Teknis' };
+            }
+            if (lower.includes('ktp') || lower.includes('kk') || lower.includes('akta') || lower.includes('puskesmas') || lower.includes('sekolah') || lower.includes('bansos')) {
+                return { skpd: 'Dinas Dukcapil / Layanan Sosial Makassar', urgency: 'Sedang', sla: 'Maks. 1 Hari Kerja' };
+            }
+            return { skpd: 'Kecamatan & Call Center 112 Makassar', urgency: 'Sedang', sla: 'Maks. 1 Jam Triase' };
+        }
+
+        function submitCitizenReport() {
+            const text = document.getElementById('report-text-input').value.trim();
+            if (!text) {
+                showToast('Mohon tuliskan uraian laporan terlebih dahulu.', 'error');
+                return;
+            }
+
+            const reporter = document.getElementById('reporter-name-input').value.trim() || 'Warga Makassar (Anonim)';
+            const kecamatan = document.getElementById('kecamatan-select').value;
+            const kelurahan = document.getElementById('kelurahan-select').value;
+            const detail = document.getElementById('location-detail-input').value.trim() || `Wilayah Kel. ${kelurahan}`;
+            const fullLocation = `${detail}, Kel. ${kelurahan}, Kec. ${kecamatan}`;
+
+            const triage = classifyReport(text);
+            const ticketNum = `MKS-2026-${String(Math.floor(100 + Math.random() * 899))}`;
+            const shortTitle = text.length > 52 ? text.slice(0, 52) + '...' : text;
+
+            const newTicket = {
+                id: ticketNum,
+                title: shortTitle,
+                kecamatan: kecamatan,
+                location: fullLocation,
+                reporter: reporter,
+                skpd: triage.skpd,
+                urgency: triage.urgency,
+                status: 'Terverifikasi',
+                progressStep: 2,
+                photoUrl: currentAttachedPhoto,
+                notes: `Laporan diterima sistem & diteruskan otomatis ke ${triage.skpd} (${triage.sla}).`
+            };
+
+            ticketsData.unshift(newTicket);
+
+            if (currentAttachedPhoto) {
+                cloudVaultData.unshift({
+                    id: `CLD-${String(cloudVaultData.length + 1).padStart(3, '0')}`,
+                    title: shortTitle,
+                    kecamatan: kecamatan,
+                    timestamp: new Date().toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) + ' WITA',
+                    photoUrl: currentAttachedPhoto
+                });
+            }
+
+            broadcastStateUpdate();
+            refreshAllCountsAndViews();
+
+            const triageBox = document.getElementById('triage-result-box');
+            if (triageBox) {
+                triageBox.innerHTML = `
+                    <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 space-y-2.5 animate-fade-in">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">TERKIRIM &amp; TERARSIP</span>
+                            <span class="font-mono text-xs font-extrabold text-pinisi-900">${ticketNum}</span>
+                        </div>
+                        <p class="font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(shortTitle)}</p>
+                        <div class="text-xs text-slate-700 space-y-1 bg-white p-3 rounded-xl border border-emerald-100">
+                            <p><strong>SKPD Tujuan:</strong> ${escapeHtml(triage.skpd)}</p>
+                            <p><strong>Target SLA:</strong> ${escapeHtml(triage.sla)} (Urgensi: ${escapeHtml(triage.urgency)})</p>
+                            <p><strong>Wilayah:</strong> ${escapeHtml(fullLocation)}</p>
+                        </div>
+                    </div>
+                `;
+            }
+
+            addActivityLog(`Tiket ${ticketNum} (Kec. ${kecamatan}) diteruskan ke ${triage.skpd}.`);
+            lastSpokenGuidance = `Terima kasih ${reporter}. Laporan Anda dengan nomor tiket ${ticketNum} di Kecamatan ${kecamatan} telah diteruskan ke ${triage.skpd}.`;
+            showToast(`Laporan ${ticketNum} berhasil dikirim & disimpan permanen!`, 'success');
+
+            document.getElementById('report-text-input').value = '';
+            clearAttachedPhoto();
+        }
+
+        function addActivityLog(message) {
+            const feed = document.getElementById('live-activity-feed');
+            if (!feed) return;
+            const timeStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+            const item = document.createElement('div');
+            item.className = 'p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-start justify-between gap-2 animate-fade-in';
+            item.innerHTML = `
+                <span class="text-slate-700 font-medium">${escapeHtml(message)}</span>
+                <span class="text-[10px] font-mono text-pinisi-700 shrink-0">${timeStr}</span>
+            `;
+            feed.prepend(item);
+        }
+
+        // ==========================================
+        // DUKUNGAN SUARA BAHASA INDONESIA (TTS)
         // ==========================================
         function speakText(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                utter.lang = 'id-ID';
-                window.speechSynthesis.speak(utter);
+            if (!('speechSynthesis' in window)) {
+                showToast('Browser Anda belum mendukung fitur suara otomatis.', 'info');
+                return;
             }
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'id-ID';
+            utter.rate = 0.96;
+            window.speechSynthesis.speak(utter);
         }
 
         function speakLastAssistantMessage() {
@@ -1498,6 +1583,7 @@
 
         function showToast(msg, type = 'info') {
             const container = document.getElementById('toast-container');
+            if (!container) return;
             const el = document.createElement('div');
             const bg = type === 'success' ? 'bg-emerald-900 border-emerald-400' : type === 'error' ? 'bg-rose-900 border-rose-400' : 'bg-pinisi-950 border-losari-400';
             el.className = `${bg} text-white border px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold shadow-2xl animate-fade-in`;
