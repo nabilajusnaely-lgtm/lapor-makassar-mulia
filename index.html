@@ -448,7 +448,7 @@
 
                     <!-- Simulasi Cepat 1-Klik -->
                     <div class="mb-4">
-                        <p class="text-[11px] font-bold uppercase text-slate-500 mb-2">Simulasi Cepat (Termasuk Bahasa Sehari-hari Makassar):</p>
+                        <p class="text-[11px] font-bold uppercase text-slate-500 mb-2">Pilih Kategori / Simulasi Cepat (Termasuk Bahasa Sehari-hari Makassar):</p>
                         <div class="flex flex-wrap gap-2">
                             <button onclick="runQuickScenario('drainase')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-900 text-xs font-semibold transition">
                                 <i data-lucide="waves" class="w-3.5 h-3.5 text-sky-600"></i>
@@ -466,6 +466,25 @@
                                 <i data-lucide="anchor" class="w-3.5 h-3.5 text-indigo-600"></i>
                                 <span>Dermaga &amp; Pulau</span>
                             </button>
+                            <button onclick="runQuickScenario('lainnya')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-900 text-xs font-semibold transition">
+                                <i data-lucide="help-circle" class="w-3.5 h-3.5 text-purple-600"></i>
+                                <span>Keluhan Lainnya</span>
+                            </button>
+                        </div>
+
+                        <!-- Panel Pilihan Sub-Kategori Keluhan Lainnya -->
+                        <div id="other-complaint-panel" class="hidden mt-3 p-3.5 rounded-xl bg-purple-50/90 border border-purple-200 space-y-2 animate-fade-in">
+                            <div class="flex items-center justify-between">
+                                <label class="text-[11px] font-extrabold uppercase text-purple-900">Pilih Bidang Keluhan Lainnya:</label>
+                                <button type="button" onclick="document.getElementById('other-complaint-panel').classList.add('hidden')" class="text-[11px] font-bold text-purple-700 hover:underline">Tutup ✕</button>
+                            </div>
+                            <select id="other-complaint-subtopic" onchange="applyOtherComplaintTemplate()" class="w-full px-3 py-2 rounded-lg bg-white border border-purple-300 text-xs font-bold text-purple-950 focus:outline-none">
+                                <option value="pdam">Air Bersih / Pipa PDAM Bocor / Leddeng Mati</option>
+                                <option value="dukcapil">Administrasi Kependudukan (KTP / KK / Akta Kelahiran)</option>
+                                <option value="kesehatan">Layanan Kesehatan / Puskesmas / Ambulans</option>
+                                <option value="sosial">Bantuan Sosial / Lansia / Disabilitas</option>
+                                <option value="darurat">Keamanan Lingkungan / Pohon Rawan Tumbang / Call Center 112</option>
+                            </select>
                         </div>
                     </div>
 
@@ -1710,6 +1729,17 @@
             const textInput = document.getElementById('report-text-input');
             const locInput = document.getElementById('location-detail-input');
             const kecSel = document.getElementById('kecamatan-select');
+            const otherPanel = document.getElementById('other-complaint-panel');
+
+            if (type === 'lainnya') {
+                if (otherPanel) {
+                    otherPanel.classList.remove('hidden');
+                    applyOtherComplaintTemplate();
+                }
+                return;
+            }
+
+            if (otherPanel) otherPanel.classList.add('hidden');
 
             if (type === 'drainase') {
                 kecSel.value = 'Panakkukang';
@@ -1732,6 +1762,45 @@
                 locInput.value = 'Dermaga Barrang Lompo';
                 textInput.value = 'Lampu dermaga perahu nelayan padam dan papan tambatan perahu lapuk.';
             }
+            checkDuplicateAlerts();
+            showToast('Contoh laporan diisi. Silakan jawab verifikasi penjumlahan lalu kirim.', 'info');
+        }
+
+        function applyOtherComplaintTemplate() {
+            const sub = document.getElementById('other-complaint-subtopic')?.value || 'pdam';
+            const textInput = document.getElementById('report-text-input');
+            const locInput = document.getElementById('location-detail-input');
+            const kecSel = document.getElementById('kecamatan-select');
+
+            if (sub === 'pdam') {
+                kecSel.value = 'Tallo';
+                updateKelurahanOptions();
+                locInput.value = 'Jl. Tinumbu Lr. 142';
+                textInput.value = 'Air PDAM (leddeng) mati total sejak kemarin sore dan ada pipa distribusi yang bocor di pinggir lorong.';
+            } else if (sub === 'dukcapil') {
+                kecSel.value = 'Biringkanaya';
+                updateKelurahanOptions();
+                locInput.value = 'Kantor Kecamatan Biringkanaya';
+                textInput.value = 'Mohon bantuan verifikasi berkas perekaman KTP elektronik dan pembaruan Kartu Keluarga warga.';
+            } else if (sub === 'kesehatan') {
+                kecSel.value = 'Manggala';
+                updateKelurahanOptions();
+                locInput.value = 'Jl. Antang Raya';
+                textInput.value = 'Mohon informasi jadwal layanan posyandu lansia dan fasilitas pemeriksaan kesehatan di Puskesmas terdekat.';
+            } else if (sub === 'sosial') {
+                kecSel.value = 'Mariso';
+                updateKelurahanOptions();
+                locInput.value = 'Kel. Panambungan';
+                textInput.value = 'Mohon pendataan bantuan sosial bagi warga lansia kurang mampu yang tinggal sendiri.';
+            } else {
+                kecSel.value = 'Makassar';
+                updateKelurahanOptions();
+                locInput.value = 'Jl. Gunung Bawakaraeng';
+                textInput.value = 'Terdapat dahan pohon besar yang rawan patah dan menyentuh kabel listrik di pinggir jalan utama.';
+            }
+            checkDuplicateAlerts();
+            showToast('Template Keluhan Lainnya siap! Anda dapat menyesuaikan isi laporan sebelum mengirim.', 'info');
+        }
             checkDuplicateAlerts();
             showToast('Contoh laporan diisi. Silakan jawab verifikasi penjumlahan lalu kirim.', 'info');
         }
